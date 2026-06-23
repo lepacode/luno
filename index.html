@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/styles.css">
+    <title>Crear Invitación Digital</title>
+
+</head>
+
+<body>
+
+    <!-- Cabecera -->
+    <header class="cabecera">
+        <h1 class="cabecera__titulo">Somos Luno Digitales</h1>
+        <div class="cabecera__linea" id="cabeceraLinea"></div>
+        <p class="cabecera__subtitulo">Completa los datos para que creemos tu invitación perfecta!</p>
+    </header>
+
+    <!-- Formulario principal -->
+    <main class="formulario" id="formulario">
+
+        <!-- Sección: Datos del Evento -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Datos del Evento</h2>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="fecha">Fecha del evento</label>
+                <input class="campo" type="date" id="fecha" name="fecha" required>
+                <span class="error" data-error="fecha">Selecciona una fecha para el evento</span>
+            </div>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta">Horario del evento</label>
+                <div class="hora__grupo">
+                    <input class="campo hora__input" type="number" id="hora" name="hora" min="0" max="23" placeholder="21" inputmode="numeric">
+                    <span class="hora__sep">:</span>
+                    <input class="campo hora__input" type="number" id="minuto" name="minuto" min="0" max="59" placeholder="45" inputmode="numeric">
+                </div>
+            </div>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="nombre">Nombre que aparecerá en la invitación</label>
+                <input class="campo" type="text" id="nombre" name="nombre"
+                    placeholder="Mis 15 Sofi, Nuestra Boda Luis y Noelia, Los 18 de Mateo..." required>
+                <span class="error" data-error="nombre">Ingresa el nombre del evento</span>
+            </div>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="tipo">Tipo de evento</label>
+                <input class="campo" type="text" id="tipo" name="tipo" placeholder="15 Años, Boda, 18 Años" required>
+                <span class="error" data-error="tipo">Ingresa el tipo de evento</span>
+            </div>
+
+            <div class="grupo grupo__ultimo" data-grupo>
+                <label class="etiqueta" for="lugar">Lugar del evento</label>
+                <input class="campo" type="text" id="lugar" name="lugar" placeholder="Nombre del salón y dirección"
+                    required>
+                <span class="error" data-error="lugar">Ingresa el lugar del evento</span>
+            </div>
+        </section>
+
+        <!-- Sección: Ceremonia Religiosa -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Ceremonia Religiosa</h2>
+            <button class="seccion__no-incluir" type="button" data-no-incluir="ceremonia">No incluir</button>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="iglesia">Datos de la iglesia y la dirección</label>
+                <input class="campo" type="text" id="iglesia" name="iglesia"
+                    placeholder="Nombre de la iglesia y dirección">
+            </div>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="fechaCeremonia">Fecha de la ceremonia</label>
+                <input class="campo" type="date" id="fechaCeremonia" name="fecha_ceremonia">
+            </div>
+
+            <div class="grupo grupo__ultimo" data-grupo>
+                <label class="etiqueta">Horario de la ceremonia</label>
+                <div class="hora__grupo">
+                    <input class="campo hora__input" type="number" id="horaCeremonia" name="hora_ceremonia" min="0" max="23" placeholder="21" inputmode="numeric">
+                    <span class="hora__sep">:</span>
+                    <input class="campo hora__input" type="number" id="minutoCeremonia" name="minuto_ceremonia" min="0" max="59" placeholder="45" inputmode="numeric">
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Personalización -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Personalización</h2>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="detalles">Detalla cómo quieres tu invitación</label>
+                <p class="ayuda">Colores, estilos y detalles en general</p>
+                <textarea class="campo textarea" id="detalles" name="detalles" rows="3"
+                    placeholder="Ejemplo: quiero mariposas, tono azul, corona, etc"></textarea>
+            </div>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="frase">Frase principal</label>
+                <textarea class="campo textarea" id="frase" name="frase" rows="3"></textarea>
+            </div>
+
+            <div class="grupo grupo__ultimo" data-grupo>
+                <label class="etiqueta" for="musica">Escribe el nombre de tu tema preferido para tu invitación</label>
+                <input class="campo" type="text" id="musica" name="musica" placeholder="Ejemplo: Clocks - Coldplay">
+            </div>
+        </section>
+
+        <!-- Sección: Imágenes -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Imágenes</h2>
+            <button class="seccion__no-incluir" type="button" data-no-incluir="imagenes">No incluir</button>
+
+            <!-- Portada -->
+            <div class="grupo" data-grupo>
+                <label class="etiqueta">Foto de portada</label>
+                <div data-portada>
+                    <div class="portada__zona" id="portadaZona" tabindex="0" role="button"
+                        aria-label="Subir foto de portada">
+                        <div class="portada__icono">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <circle cx="8.5" cy="8.5" r="1.5" />
+                                <path d="M21 15l-5-5L5 21" />
+                            </svg>
+                        </div>
+                        <p class="portada__texto">Toca para subir la portada</p>
+                    </div>
+                    <div class="portada__preview" id="portadaPreview">
+                        <img class="portada__imagen" id="portadaImagen" src="" alt="Vista previa de portada">
+                        <button class="portada__cambiar" type="button" id="portadaCambiar">Cambiar</button>
+                        <button class="portada__quitar" type="button" id="portadaQuitar"
+                            aria-label="Quitar portada">&times;</button>
+                    </div>
+                    <input class="portada__input" type="file" id="portadaInput" accept="image/*">
+                </div>
+            </div>
+
+            <!-- Galería -->
+            <div class="grupo grupo__ultimo" data-grupo>
+                <label class="etiqueta">Fotos para la galería <span class="etiqueta__opcional">(máximo
+                        10)</span></label>
+                <div data-galeria>
+                    <div class="galeria__zona" id="galeriaZona" tabindex="0" role="button"
+                        aria-label="Subir fotos para la galería">
+                        <div class="galeria__icono">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" />
+                                <line x1="12" y1="8" x2="12" y2="16" />
+                                <line x1="8" y1="12" x2="16" y2="12" />
+                            </svg>
+                        </div>
+                        <p class="galeria__texto">Toca para agregar fotos</p>
+                        <p class="galeria__contador" id="galeriaContador">0 / 10 fotos</p>
+                    </div>
+                    <div class="galeria__grid" id="galeriaGrid"></div>
+                    <input class="galeria__input" type="file" id="galeriaInput" accept="image/*" multiple>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Playlist -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Playlist</h2>
+            <button class="seccion__no-incluir" type="button" data-no-incluir="playlist">No incluir</button>
+
+            <div class="grupo grupo__ultimo" data-grupo>
+                <label class="etiqueta" for="playlistReco">Escribe el número de WhatsApp a donde llegarán las
+                    recomendaciones de los invitados</label>
+                <p class="ayuda">Sin 0 ni 15</p>
+                <input class="campo" type="tel" id="playlistReco" name="playlist_reco" placeholder="1112345678"
+                    inputmode="numeric">
+            </div>
+        </section>
+
+        <!-- Sección: Regalos -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Tipos de regalo</h2>
+            <button class="seccion__no-incluir" type="button" data-no-incluir="regalos">No incluir</button>
+            <p class="ayuda" style="margin-bottom: .65rem;">Toca las opciones que quieras incluir</p>
+
+            <label class="opcion" tabindex="0">
+                <input class="opcion__input" type="checkbox" name="regalo_urna" value="urna">
+                <span class="opcion__casilla">
+                    <svg class="opcion__check" width="10" height="10" viewBox="0 0 10 10">
+                        <polyline points="1.5,5.5 4,8 8.5,2" fill="none" stroke="#fff" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <span class="opcion__texto">Urna para sobres</span>
+            </label>
+
+            <label class="opcion" tabindex="0">
+                <input class="opcion__input" type="checkbox" name="regalo_mesa" value="mesa">
+                <span class="opcion__casilla">
+                    <svg class="opcion__check" width="10" height="10" viewBox="0 0 10 10">
+                        <polyline points="1.5,5.5 4,8 8.5,2" fill="none" stroke="#fff" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <span class="opcion__texto">Mesa de regalos</span>
+            </label>
+
+            <label class="opcion" tabindex="0">
+                <input class="opcion__input" type="checkbox" name="regalo_transferencia" value="transferencia"
+                    id="checkTransferencia">
+                <span class="opcion__casilla">
+                    <svg class="opcion__check" width="10" height="10" viewBox="0 0 10 10">
+                        <polyline points="1.5,5.5 4,8 8.5,2" fill="none" stroke="#fff" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <span class="opcion__texto">Transferencia</span>
+            </label>
+
+            <div class="transferencia" id="transferencia">
+                <div class="transferencia__interno">
+                    <div class="grupo" data-grupo>
+                        <label class="etiqueta" for="alias">Alias</label>
+                        <input class="campo" type="text" id="alias" name="alias" placeholder="tu.alias.mp">
+                        <span class="error" data-error="alias">Ingresa el alias para transferencias</span>
+                    </div>
+                    <div class="grupo grupo__ultimo" data-grupo>
+                        <label class="etiqueta" for="cbu">CBU <span class="etiqueta__opcional">(Opcional)</span></label>
+                        <input class="campo" type="text" id="cbu" name="cbu" placeholder="0000000000000000000000">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Agradecimientos -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Agradecimientos</h2>
+            <button class="seccion__no-incluir" type="button" data-no-incluir="agradecimientos">No incluir</button>
+
+            <p class="ayuda" style="margin-bottom: .65rem;">Escribe aquí el nombre de tu padre o madre</p>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="madre">Nombre madre <span
+                        class="etiqueta__opcional">(Opcional)</span></label>
+                <input class="campo" type="text" id="madre" name="madre" placeholder="Nombre de la madre">
+            </div>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="padre">Nombre padre <span
+                        class="etiqueta__opcional">(Opcional)</span></label>
+                <input class="campo" type="text" id="padre" name="padre" placeholder="Nombre del padre">
+            </div>
+
+            <button class="padrinos__toggle" type="button" id="padrinosToggle">+ Incluir padrinos</button>
+
+            <div class="padrinos" id="padrinos">
+                <div class="padrinos__interno">
+                    <div class="grupo" data-grupo>
+                        <label class="etiqueta" for="padrino">Nombre Padrino <span
+                                class="etiqueta__opcional">(Opcional)</span></label>
+                        <input class="campo" type="text" id="padrino" name="padrino" placeholder="Nombre del padrino">
+                    </div>
+                    <div class="grupo" data-grupo>
+                        <label class="etiqueta" for="madrina">Nombre Madrina <span
+                                class="etiqueta__opcional">(Opcional)</span></label>
+                        <input class="campo" type="text" id="madrina" name="madrina" placeholder="Nombre de la madrina">
+                    </div>
+                    <button class="padrinos__agregar" type="button" id="padrinosAgregar">+ Agregar más padrinos</button>
+                    <div class="padrinos__lista" id="padrinosLista"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Dresscode -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Dresscode</h2>
+            <button class="seccion__no-incluir" type="button" data-no-incluir="dresscode">No incluir</button>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="vestimenta">Escribe el tipo de vestimenta para los invitados</label>
+                <input class="campo" type="text" id="vestimenta" name="vestimenta"
+                    placeholder="Ej: Elegante, Elegante Sport, Gala">
+            </div>
+
+            <div class="grupo grupo__ultimo" data-grupo>
+                <label class="etiqueta" for="colorReservado">Define qué color o colores se reserva solo para la
+                    quinceañera <span class="etiqueta__opcional">(Opcional)</span></label>
+                <input class="campo" type="text" id="colorReservado" name="color_reservado"
+                    placeholder="Ej: Celeste, Rosa, Blanco">
+            </div>
+        </section>
+
+        <!-- Sección: Álbum -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Álbum</h2>
+            <button class="seccion__no-incluir" type="button" data-no-incluir="album">No incluir</button>
+
+            <div class="grupo grupo__ultimo" data-grupo>
+                <label class="etiqueta" for="albumIg">Escribe aquí tu perfil de Instagram para que te etiqueten en las
+                    fotos y/o videos</label>
+                <input class="campo" type="text" id="albumIg" name="album_ig" placeholder="@usuario">
+            </div>
+        </section>
+
+        <!-- Sección: Confirmación y Contacto -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Confirmación y Contacto</h2>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="fechaLimite">Límite de fecha para confirmar asistencia</label>
+                <input class="campo" type="date" id="fechaLimite" name="fecha_limite">
+            </div>
+
+            <div class="grupo grupo__ultimo" data-grupo>
+                <label class="etiqueta" for="whatsapp1">Número de WhatsApp para confirmar asistencia</label>
+                <p class="ayuda">Sin 0 ni 15</p>
+                <div class="whatsapp__lista" id="whatsappLista">
+                    <div class="whatsapp__item whatsapp__item__visible" data-whatsapp-item>
+                        <input class="campo whatsapp__campo" type="tel" id="whatsapp1" name="whatsapp_1"
+                            placeholder="1112345678" inputmode="numeric">
+                    </div>
+                </div>
+                <button class="whatsapp__agregar" type="button" id="whatsappAgregar">+ Agregar otro número</button>
+            </div>
+        </section>
+
+        <!-- Sección: Cierre -->
+        <section class="seccion" data-seccion>
+            <h2 class="seccion__titulo"><span class="seccion__punto"></span>Cierre</h2>
+
+            <div class="grupo" data-grupo>
+                <label class="etiqueta" for="fraseFinal">Frase final</label>
+                <textarea class="campo textarea" id="fraseFinal" name="frase_final" rows="3"></textarea>
+            </div>
+
+            <div class="grupo grupo__ultimo">
+                <button class="enviar__btn" type="button" id="enviarBtn">Enviar Formulario</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Invitaciones Digitales</p>
+    </footer>
+
+    <!-- Toast notificación -->
+    <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
